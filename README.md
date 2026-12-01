@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Board model, legal-move generator, match actor, virtual clock. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement standard board rules with explicit castling, en passant, promotion and check legality, then match clocks and replay. Use established position fixtures and independent reference.
+
+### Executable acceptance workload
+Run known legal/illegal positions and perft fixtures; simulate two matches, timeout and reconnect, compare game history.
+
+### Formal obligations
+Legal state transitions, no move leaving own king in check, clock and result consistency. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Move generation nodes/sec, match throughput and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
